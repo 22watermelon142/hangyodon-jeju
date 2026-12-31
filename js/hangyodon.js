@@ -3,12 +3,14 @@
  * and spicy dishes (Buldak noodles, Mala Hot Pot, Chili Fish Ball, Tteokbokki, etc.).
  */
 
+export const MAX_HAPPINESS = 817;
+
 export const MOODS = [
   { level: 0, min: 0, label: 'Hungry & Waiting', emoji: '🥺', quote: 'Feed me something spicy~!' },
-  { level: 1, min: 20, label: 'Getting Cozy', emoji: '😋', quote: 'Ooh! That spice hits nice!' },
-  { level: 2, min: 45, label: 'Rosy & Happy!', emoji: '🥰', quote: 'More Buldak! More Hot Pot!!' },
-  { level: 3, min: 75, label: 'Spicy Bliss Mode', emoji: '🔥', quote: 'SO GOOD!! My cheeks are glowing!!' },
-  { level: 4, min: 100, label: 'ULTIMATE NIRVANA', emoji: '✨', quote: 'BEST SPICY FEAST EVER!! 💙🌶️' }
+  { level: 1, min: 160, label: 'Getting Cozy', emoji: '😋', quote: 'Ooh! That spice hits nice!' },
+  { level: 2, min: 370, label: 'Rosy & Happy!', emoji: '🥰', quote: 'More Buldak! More Hot Pot!!' },
+  { level: 3, min: 610, label: 'Spicy Bliss Mode', emoji: '🔥', quote: 'SO GOOD!! My cheeks are glowing!!' },
+  { level: 4, min: 817, label: 'ULTIMATE NIRVANA', emoji: '✨', quote: 'BEST SPICY FEAST EVER!! 💙🌶️' }
 ];
 
 export function getMood(happiness) {
@@ -34,11 +36,12 @@ export function renderHangyodonSVG({
   withSayuri = true
 } = {}) {
   const mood = getMood(happiness);
-  const blushOpacity = Math.min(0.9, 0.15 + (happiness / 100) * 0.78);
-  const showSparkles = happiness >= 45;
-  const showHearts = happiness >= 75;
-  const showSteam = happiness >= 60;
-  const showCrown = happiness >= 100;
+  const ratio = Math.min(1, Math.max(0, happiness / MAX_HAPPINESS));
+  const blushOpacity = Math.min(0.9, 0.15 + ratio * 0.78);
+  const showSparkles = ratio >= 0.45;
+  const showHearts = ratio >= 0.75;
+  const showSteam = ratio >= 0.6;
+  const showCrown = happiness >= MAX_HAPPINESS;
 
   // Eyes evolve as happiness increases
   let eyesMarkup = '';

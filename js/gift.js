@@ -1,4 +1,4 @@
-import { renderHangyodonSVG } from './hangyodon.js';
+import { MAX_HAPPINESS, renderHangyodonSVG } from './hangyodon.js';
 import { sfx } from './sound.js';
 
 /**
@@ -25,7 +25,7 @@ export function showGiftModal({ onReplay } = {}) {
 
   titleEl.textContent = GIFT_CONFIG.title;
   msgEl.textContent = GIFT_CONFIG.message;
-  hangEl.innerHTML = renderHangyodonSVG({ happiness: 100, withSayuri: true });
+  hangEl.innerHTML = renderHangyodonSVG({ happiness: MAX_HAPPINESS, withSayuri: true });
 
   modal.classList.remove('hidden');
   sfx.playFanfare();

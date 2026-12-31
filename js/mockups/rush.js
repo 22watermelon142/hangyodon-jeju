@@ -1,4 +1,4 @@
-import { FOODS, getMood, renderHangyodonSVG } from '../hangyodon.js';
+import { FOODS, MAX_HAPPINESS, getMood, renderHangyodonSVG } from '../hangyodon.js';
 import { sfx } from '../sound.js';
 import { showGiftModal } from '../gift.js';
 
@@ -36,7 +36,7 @@ export function mountRushMockup(root) {
         <div class="rush-hud">
           <div class="meter-card">
             <div class="meter-top">
-              <span>🍜 Hangyodon's Happiness: <strong id="r-pct">0%</strong></span>
+              <span>🍜 Hangyodon's Happiness: <strong id="r-pct">0%</strong> <small style="opacity:0.65;">/ ${MAX_HAPPINESS}%</small></span>
               <span class="mood-pill" id="r-mood">🥺 Ready to Catch!</span>
             </div>
             <div class="meter-track">
@@ -90,7 +90,7 @@ export function mountRushMockup(root) {
       happiness,
       mouthOpen,
       chomping,
-      withSayuri: streak >= 3 || happiness >= 50
+      withSayuri: streak >= 3 || happiness >= MAX_HAPPINESS * 0.5
     });
   }
 
@@ -103,14 +103,16 @@ export function mountRushMockup(root) {
 
   function updateHUD() {
     const mood = getMood(happiness);
+    const fillPct = Math.min(100, (happiness / MAX_HAPPINESS) * 100);
+    const isFever = happiness >= MAX_HAPPINESS * 0.75;
     pctEl.textContent = `${happiness}%`;
     moodEl.textContent = `${mood.emoji} ${mood.label}`;
-    fillEl.style.width = `${happiness}%`;
+    fillEl.style.width = `${fillPct.toFixed(1)}%`;
     caughtEl.textContent = String(caught);
     streakEl.textContent = String(streak);
     streakChipEl.classList.toggle('streak-hot', streak >= 3);
-    arenaEl.classList.toggle('fever', happiness >= 75);
-    document.body.classList.toggle('fever-bg', happiness >= 75);
+    arenaEl.classList.toggle('fever', isFever);
+    document.body.classList.toggle('fever-bg', isFever);
 
     if (mood.level !== lastRenderedMood) {
       renderPlayer(lastMouthOpen, isChomping);
@@ -146,7 +148,7 @@ export function mountRushMockup(root) {
     el.innerHTML = food.svg;
 
     const x = 10 + Math.random() * 80;
-    const speed = 115 + Math.random() * 68 + (happiness >= 75 ? 36 : 0);
+    const speed = 115 + Math.random() * 68 + (happiness >= MAX_HAPPINESS * 0.75 ? 36 : 0);
     const sway = (Math.random() - 0.5) * 18;
     el.style.left = `${x}%`;
     el.style.top = `-28px`;
@@ -181,7 +183,7 @@ export function mountRushMockup(root) {
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
       spawnDrop();
-      spawnTimer = happiness >= 75 ? 0.5 : 0.68;
+      spawnTimer = happiness >= MAX_HAPPINESS * 0.75 ? 0.5 : 0.68;
     }
 
     const arenaH = arenaEl.clientHeight;
@@ -215,14 +217,14 @@ export function mountRushMockup(root) {
         if (!isIce) {
           streak += 1;
           caught += 1;
-          const bonus = streak >= 5 ? 4 : streak >= 3 ? 2 : 0;
-          const delta = Math.max(7, Math.round(d.food.points * 0.65) + bonus);
-          happiness = Math.min(100, happiness + delta);
+          const bonus = streak >= 5 ? 30 : streak >= 3 ? 15 : 0;
+          const delta = Math.max(55, Math.round(d.food.points * 5.2) + bonus);
+          happiness = Math.min(MAX_HAPPINESS, happiness + delta);
 
           if (d.food.id === 'buldak') {
             sfx.playSlurp();
           } else {
-            sfx.playChomp(Math.floor(happiness / 22));
+            sfx.playChomp(Math.floor((happiness / MAX_HAPPINESS) * 4));
           }
 
           const tag = d.food.id === 'hallabong' ? `+${delta}% 🍊` : `+${delta}% 🌶️`;
@@ -238,9 +240,10 @@ export function mountRushMockup(root) {
           }, 240);
         } else {
           streak = 0;
-          happiness = Math.max(0, happiness + d.food.points);
+          const penalty = Math.round(d.food.points * 5.5);
+          happiness = Math.max(0, happiness + penalty);
           sfx.playOops();
-          spawnPop(d.x, d.y, `${d.food.points}% ❄️`, '#0077b6');
+          spawnPop(d.x, d.y, `${penalty}% ❄️`, '#0077b6');
           showBubble('Brrr! Too mild!! ❄️');
         }
 
@@ -248,11 +251,11 @@ export function mountRushMockup(root) {
         drops.splice(i, 1);
         updateHUD();
 
-        if (happiness >= 100 && !giftShown) {
+        if (happiness >= MAX_HAPPINESS && !giftShown) {
           giftShown = true;
           running = false;
           renderPlayer(false, false);
-          showBubble('BEST FEAST EVER!! 💙🌶️');
+          showBubble('817% SPICY BLISS!! 💙🌶️');
           setTimeout(() => showGiftModal({ onReplay: resetAndStart }), 550);
           return;
         }
