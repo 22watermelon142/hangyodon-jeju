@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hangyodon's Spicy Feast — Gift Game Mockups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Full-page Jeju Island Background -->
+  <div id="jeju-page-bg" class="jeju-page-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Mockup Selector Header -->
+    <header class="selector-bar">
+      <div class="brand">
+        <span class="brand-badge">🌶️</span>
+        <div class="brand-text">
+          <h1>Hangyodon's Spicy Feast</h1>
+          <p>Interactive Gift Mockups — Pick a vibe!</p>
+        </div>
+      </div>
+
+      <nav class="mockup-tabs" role="tablist" aria-label="Game mockup selector">
+        <button class="tab-btn active" data-mockup="feeder" role="tab" aria-selected="true">
+          <span class="tab-num">1</span>
+          <span class="tab-label">
+            <strong>Cozy Feeder</strong>
+            <small>Click &amp; drag feast</small>
+          </span>
+        </button>
+        <button class="tab-btn" data-mockup="hotpot" role="tab" aria-selected="false">
+          <span class="tab-num">2</span>
+          <span class="tab-label">
+            <strong>Hot Pot Dip</strong>
+            <small>Sizzle &amp; timing</small>
+          </span>
+        </button>
+        <button class="tab-btn" data-mockup="rush" role="tab" aria-selected="false">
+          <span class="tab-num">3</span>
+          <span class="tab-label">
+            <strong>Buldak Rush</strong>
+            <small>Arcade catcher</small>
+          </span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="sound-toggle" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound effects">
+          🔊
+        </button>
+        <button id="gift-preview-btn" class="pill-btn" title="Preview the 100% happiness gift reveal">
+          🎁 Preview Gift
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Mockup Stage -->
+    <main id="stage-root" class="stage-root" aria-live="polite"></main>
+  </div>
+
+  <!-- Gift Unlock Modal -->
+  <div id="gift-modal" class="gift-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+    <div class="gift-backdrop"></div>
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+    <div class="gift-card">
+      <button id="gift-close" class="gift-close" aria-label="Close gift modal">✕</button>
+      <div class="gift-ribbon">✨ 100% SPICY BLISS UNLOCKED ✨</div>
+      <div id="gift-hangyodon" class="gift-hangyodon"></div>
+      <h2 id="gift-title">Happy Gift Day, Bestie! 🌶️💙</h2>
+      <p class="gift-message" id="gift-message">
+        You fed Hangyodon all the Buldak &amp; Mala Hot Pot his little fish heart could dream of!
+        Here's your custom gift note — edit <code>js/gift.js</code> to add your friend's name, inside jokes, or a dinner invite!
+      </p>
+      <div class="gift-voucher">
+        <span>🎟️</span>
+        <div>
+          <strong>OFFICIAL SPICY DINNER VOUCHER</strong>
+          <small>Good for 1x Hot Pot or Buldak feast on me!</small>
+        </div>
+      </div>
+      <div class="gift-actions">
+        <button id="gift-replay" class="primary-btn">Play Again 🍜</button>
+        <button id="gift-keep-eating" class="secondary-btn">Keep Feeding!</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
