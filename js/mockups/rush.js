@@ -232,7 +232,9 @@ export function mountRushMockup(root) {
 
           const tag = d.food.id === 'hallabong' ? `+${delta}% 🍊` : `+${delta}% 🌶️`;
           spawnPop(d.x, d.y, tag, d.food.id === 'hallabong' ? '#ff8800' : '#e63946');
-          showBubble(streak >= 4 ? `🔥 ${streak}x STREAK!! ${d.food.reaction}` : d.food.reaction);
+          if (streak >= 2) {
+            showBubble(`🔥 ${streak}x streak`);
+          }
 
           isChomping = true;
           renderPlayer(false, true);
@@ -247,7 +249,7 @@ export function mountRushMockup(root) {
           happiness = Math.max(0, happiness + penalty);
           sfx.playOops();
           spawnPop(d.x, d.y, `${penalty}% ❄️`, '#0077b6');
-          showBubble('Brrr! Too mild!! ❄️');
+          bubbleEl.classList.remove('show');
         }
 
         d.el.remove();
@@ -258,7 +260,7 @@ export function mountRushMockup(root) {
           giftShown = true;
           running = false;
           renderPlayer(false, false);
-          showBubble('817% SPICY HAPPINESS!! 💙🌶️');
+          bubbleEl.classList.remove('show');
           setTimeout(() => showGiftModal({ onReplay: resetAndStart }), 550);
           return;
         }
@@ -284,7 +286,6 @@ export function mountRushMockup(root) {
     lastFrame = performance.now();
     spawnTimer = 0.2;
     renderPlayer(false, false);
-    showBubble('Drop the Buldak!! 🍜');
     rafId = requestAnimationFrame(loop);
   }
 
