@@ -57,11 +57,16 @@ export function mountRushMockup(root) {
           </div>
 
           <div class="rush-overlay" id="r-overlay">
-            <h2 class="kr-title">🏝️ 한교동 in 제주도 🌶️</h2>
-            <p>
-              Slide or use ◀ ▶ to catch spicy food — dodge the ice cubes!
-            </p>
-            <button class="primary-btn" id="r-start" type="button">Start Catching! 🌶️</button>
+            <div class="start-card">
+              <div class="gift-ribbon">✨ HAPPY HOLIDAYS! ✨</div>
+              <div class="start-hangyodon" id="r-start-char"></div>
+              <h2 class="kr-title">🏝️ 한교동 in 제주도 🌶️</h2>
+              <p class="start-msg">
+                Help Hangyodon reach <strong>817% spicy happiness!</strong><br />
+                Slide or use ◀ ▶ to catch spicy food — dodge the ice cubes!
+              </p>
+              <button class="primary-btn" id="r-start" type="button">Start Catching! 🌶️</button>
+            </div>
           </div>
         </div>
       </div>
@@ -71,6 +76,7 @@ export function mountRushMockup(root) {
   const arenaEl = root.querySelector('#r-arena');
   const playerEl = root.querySelector('#r-player');
   const charSvgEl = root.querySelector('#r-char-svg');
+  const startCharEl = root.querySelector('#r-start-char');
   const bubbleEl = root.querySelector('#r-bubble');
   const overlayEl = root.querySelector('#r-overlay');
   const startBtn = root.querySelector('#r-start');
@@ -255,7 +261,7 @@ export function mountRushMockup(root) {
           giftShown = true;
           running = false;
           renderPlayer(false, false);
-          showBubble('817% SPICY BLISS!! 💙🌶️');
+          showBubble('817% SPICY HAPPINESS!! 💙🌶️');
           setTimeout(() => showGiftModal({ onReplay: resetAndStart }), 550);
           return;
         }
@@ -334,6 +340,9 @@ export function mountRushMockup(root) {
   startBtn.addEventListener('click', start);
   resetBtn.addEventListener('click', reset);
 
+  if (startCharEl) {
+    startCharEl.innerHTML = renderHangyodonSVG({ happiness: 650, withSayuri: true });
+  }
   renderPlayer(false, false);
   updateHUD();
 

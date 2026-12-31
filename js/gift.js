@@ -2,14 +2,11 @@ import { MAX_HAPPINESS, renderHangyodonSVG } from './hangyodon.js';
 import { sfx } from './sound.js';
 
 /**
- * Easy-to-edit gift configuration! Customize this for your friend.
+ * Easy-to-edit holiday / gift message configuration.
  */
 export const GIFT_CONFIG = {
-  title: 'Happy Gift Day, Bestie! 🌶️💙',
-  message:
-    "You fed Hangyodon all the Buldak & Mala Hot Pot his little fish heart could dream of! Here's your custom gift note — edit js/gift.js to add your friend's name, inside jokes, or a real dinner invite!",
-  voucherTitle: 'OFFICIAL SPICY DINNER VOUCHER',
-  voucherSubtitle: 'Good for 1x Hot Pot or Buldak feast on me!'
+  title: 'Happy Holidays! 🌶️💙',
+  message: 'You reached 817% spicy happiness!'
 };
 
 let confettiAnimId = null;
@@ -21,7 +18,6 @@ export function showGiftModal({ onReplay } = {}) {
   const hangEl = document.getElementById('gift-hangyodon');
   const closeBtn = document.getElementById('gift-close');
   const replayBtn = document.getElementById('gift-replay');
-  const keepBtn = document.getElementById('gift-keep-eating');
 
   titleEl.textContent = GIFT_CONFIG.title;
   msgEl.textContent = GIFT_CONFIG.message;
@@ -37,7 +33,6 @@ export function showGiftModal({ onReplay } = {}) {
   };
 
   closeBtn.onclick = close;
-  keepBtn.onclick = close;
   replayBtn.onclick = () => {
     close();
     if (onReplay) onReplay();

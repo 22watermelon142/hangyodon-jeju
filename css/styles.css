@@ -874,15 +874,12 @@ body.fever-bg .jeju-page-bg {
 .rush-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(37, 48, 59, 0.55);
+  background: rgba(37, 48, 59, 0.45);
   backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  color: #fff;
-  text-align: center;
   padding: 20px;
   z-index: 15;
 }
@@ -891,16 +888,39 @@ body.fever-bg .jeju-page-bg {
   display: none;
 }
 
-.rush-overlay h2 {
-  font-family: 'Jua', 'Fredoka', sans-serif;
-  font-size: 2.2rem;
-  letter-spacing: 0.02em;
+.start-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fffdf9;
+  color: var(--ink);
+  border: 3px solid #25303b;
+  border-radius: 28px;
+  padding: 24px 22px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.rush-overlay p {
-  max-width: 380px;
-  font-size: 0.96rem;
-  line-height: 1.4;
+.start-hangyodon {
+  width: 126px;
+  margin: 0 auto;
+}
+
+.start-card h2 {
+  font-family: 'Jua', 'Fredoka', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.start-msg {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
 }
 
 /* ---------- Buttons ---------- */

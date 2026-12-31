@@ -9,7 +9,7 @@ export const MOODS = [
   { level: 0, min: 0, label: 'Hungry & Waiting', emoji: '🥺', quote: 'Feed me something spicy~!' },
   { level: 1, min: 160, label: 'Getting Cozy', emoji: '😋', quote: 'Ooh! That spice hits nice!' },
   { level: 2, min: 370, label: 'Rosy & Happy!', emoji: '🥰', quote: 'More Buldak! More Hot Pot!!' },
-  { level: 3, min: 610, label: 'Spicy Bliss Mode', emoji: '🔥', quote: 'SO GOOD!! My cheeks are glowing!!' },
+  { level: 3, min: 610, label: 'Spicy Happiness Mode', emoji: '🔥', quote: 'SO GOOD!! My cheeks are glowing!!' },
   { level: 4, min: 817, label: 'ULTIMATE NIRVANA', emoji: '✨', quote: 'BEST SPICY FEAST EVER!! 💙🌶️' }
 ];
 
@@ -274,7 +274,7 @@ export const FOODS = {
     name: '2x Buldak Sauce!',
     points: 22,
     spice: '🌶️⚡ MAX',
-    reaction: 'ULTRA SPICY BLISS!!',
+    reaction: 'ULTRA SPICY HAPPINESS!!',
     svg: `<svg viewBox="0 0 64 64" width="52" height="52">
       <path d="M44 16 C50 32, 38 52, 16 52 C26 42, 34 32, 36 18 Z" fill="#ff2e63" stroke="#25303b" stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M36 18 C36 12, 42 10, 46 12" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
