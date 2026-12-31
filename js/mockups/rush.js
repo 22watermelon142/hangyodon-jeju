@@ -2,28 +2,33 @@ import { FOODS, getMood, renderHangyodonSVG } from '../hangyodon.js';
 import { sfx } from '../sound.js';
 import { showGiftModal } from '../gift.js';
 
-const SPAWN_POOL = [
+const SPICY_DROPS = [
   FOODS.buldak,
   FOODS.hotpotBeef,
   FOODS.tteokbokki,
   FOODS.dumpling,
-  FOODS.fishball,
-  FOODS.goldenChili,
-  FOODS.iceCube
+  FOODS.fishball
 ];
 
 export function mountRushMockup(root) {
   let happiness = 0;
   let caught = 0;
+  let streak = 0;
   let running = false;
   let giftShown = false;
   let playerX = 50; // percentage 8..92
+  let prevPlayerX = 50;
   let keys = { left: false, right: false };
   let drops = [];
   let lastFrame = 0;
   let spawnTimer = 0;
   let rafId = null;
+  let bubbleTimer = null;
+  let chompTimer = null;
+
   let lastRenderedMood = -1;
+  let lastMouthOpen = false;
+  let isChomping = false;
 
   root.innerHTML = `
     <section class="mockup-rush">
@@ -31,7 +36,7 @@ export function mountRushMockup(root) {
         <div class="rush-hud">
           <div class="meter-card">
             <div class="meter-top">
-              <span>🍜 Buldak Rush Bliss: <strong id="r-pct">0%</strong></span>
+              <span>🍜 Hangyodon's Happiness: <strong id="r-pct">0%</strong></span>
               <span class="mood-pill" id="r-mood">🥺 Ready to Catch!</span>
             </div>
             <div class="meter-track">
@@ -39,21 +44,25 @@ export function mountRushMockup(root) {
             </div>
           </div>
           <div class="rush-stats">
+            <div class="stat-chip" id="r-streak-chip">🔥 <span id="r-streak">0</span>x</div>
             <div class="stat-chip">🌶️ <span id="r-caught">0</span></div>
-            <button class="secondary-btn" id="r-reset" style="padding:8px 12px;">↺</button>
+            <button class="secondary-btn" id="r-reset" style="padding:8px 12px;" title="Restart">↺</button>
           </div>
         </div>
 
         <div class="rush-arena" id="r-arena">
-          <div class="rush-player" id="r-player" style="left: 50%;"></div>
+          <div class="rush-player" id="r-player" style="left: 50%;">
+            <div class="rush-player-bubble" id="r-bubble">YUM!! 🌶️</div>
+            <div id="r-char-svg"></div>
+          </div>
 
           <div class="rush-overlay" id="r-overlay">
-            <h2>🍜 Buldak Rush!</h2>
+            <h2>🍜 Buldak Rush on Jeju Island!</h2>
             <p>
-              Slide Hangyodon left &amp; right (mouse, touch, or ◀ ▶ keys) to catch falling
-              <strong>Buldak noodles &amp; Hot Pot bites</strong> — dodge the plain ice cubes!
+              Move Hangyodon left &amp; right (mouse, touch, or ◀ ▶ keys) to catch falling
+              <strong>Buldak noodles, Mala Hot Pot, &amp; Jeju Hallabong</strong> — dodge the plain ice cubes!
             </p>
-            <button class="primary-btn" id="r-start" type="button">Start Feast! 🌶️</button>
+            <button class="primary-btn" id="r-start" type="button">Start Catching! 🌶️</button>
           </div>
         </div>
       </div>
@@ -62,6 +71,8 @@ export function mountRushMockup(root) {
 
   const arenaEl = root.querySelector('#r-arena');
   const playerEl = root.querySelector('#r-player');
+  const charSvgEl = root.querySelector('#r-char-svg');
+  const bubbleEl = root.querySelector('#r-bubble');
   const overlayEl = root.querySelector('#r-overlay');
   const startBtn = root.querySelector('#r-start');
   const resetBtn = root.querySelector('#r-reset');
@@ -69,16 +80,26 @@ export function mountRushMockup(root) {
   const moodEl = root.querySelector('#r-mood');
   const fillEl = root.querySelector('#r-fill');
   const caughtEl = root.querySelector('#r-caught');
+  const streakEl = root.querySelector('#r-streak');
+  const streakChipEl = root.querySelector('#r-streak-chip');
 
-  function renderPlayer(chomping = false) {
+  function renderPlayer(mouthOpen = false, chomping = false) {
     const mood = getMood(happiness);
     lastRenderedMood = mood.level;
-    playerEl.innerHTML = renderHangyodonSVG({
+    lastMouthOpen = mouthOpen;
+    charSvgEl.innerHTML = renderHangyodonSVG({
       happiness,
-      mouthOpen: running && !chomping,
+      mouthOpen,
       chomping,
-      withSayuri: false
+      withSayuri: streak >= 3 || happiness >= 50
     });
+  }
+
+  function showBubble(text) {
+    bubbleEl.textContent = text;
+    bubbleEl.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubbleEl.classList.remove('show'), 950);
   }
 
   function updateHUD() {
@@ -87,10 +108,13 @@ export function mountRushMockup(root) {
     moodEl.textContent = `${mood.emoji} ${mood.label}`;
     fillEl.style.width = `${happiness}%`;
     caughtEl.textContent = String(caught);
+    streakEl.textContent = String(streak);
+    streakChipEl.classList.toggle('streak-hot', streak >= 3);
     arenaEl.classList.toggle('fever', happiness >= 75);
     document.body.classList.toggle('fever-bg', happiness >= 75);
+
     if (mood.level !== lastRenderedMood) {
-      renderPlayer(false);
+      renderPlayer(lastMouthOpen, isChomping);
     }
   }
 
@@ -102,20 +126,20 @@ export function mountRushMockup(root) {
     pop.style.left = `${xPct}%`;
     pop.style.top = `${yPx}px`;
     arenaEl.appendChild(pop);
-    setTimeout(() => pop.remove(), 880);
+    setTimeout(() => pop.remove(), 900);
   }
 
   function spawnDrop() {
-    // Weighted pick: mostly spicy, occasionally iceCube
     const roll = Math.random();
     let food;
-    if (roll < 0.17) {
+    if (roll < 0.16) {
       food = FOODS.iceCube;
     } else if (roll < 0.27) {
+      food = FOODS.hallabong;
+    } else if (roll < 0.36) {
       food = FOODS.goldenChili;
     } else {
-      const spicyList = SPAWN_POOL.slice(0, 5);
-      food = spicyList[Math.floor(Math.random() * spicyList.length)];
+      food = SPICY_DROPS[Math.floor(Math.random() * SPICY_DROPS.length)];
     }
 
     const el = document.createElement('div');
@@ -123,12 +147,13 @@ export function mountRushMockup(root) {
     el.innerHTML = food.svg;
 
     const x = 10 + Math.random() * 80;
-    const speed = 135 + Math.random() * 95 + (happiness >= 75 ? 45 : 0);
+    const speed = 145 + Math.random() * 95 + (happiness >= 75 ? 45 : 0);
+    const sway = (Math.random() - 0.5) * 18;
     el.style.left = `${x}%`;
-    el.style.top = `-24px`;
+    el.style.top = `-28px`;
     arenaEl.appendChild(el);
 
-    drops.push({ food, x, y: -24, speed, el });
+    drops.push({ food, x, baseX: x, y: -28, speed, sway, age: 0, el });
   }
 
   function clearDrops() {
@@ -142,47 +167,82 @@ export function mountRushMockup(root) {
     lastFrame = now;
 
     // Keyboard movement
-    const moveSpeed = 72; // % per second
+    const moveSpeed = 78;
     if (keys.left) playerX = Math.max(8, playerX - moveSpeed * dt);
     if (keys.right) playerX = Math.min(92, playerX + moveSpeed * dt);
+
+    // Subtle lean toward movement direction
+    const dx = playerX - prevPlayerX;
+    prevPlayerX = playerX;
+    const tilt = Math.max(-10, Math.min(10, dx * 3.2));
     playerEl.style.left = `${playerX}%`;
+    playerEl.style.transform = `translateX(-50%) rotate(${tilt.toFixed(1)}deg)`;
 
     // Spawn drops
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
       spawnDrop();
-      spawnTimer = happiness >= 75 ? 0.52 : 0.72;
+      spawnTimer = happiness >= 75 ? 0.5 : 0.68;
     }
 
     const arenaH = arenaEl.clientHeight;
     const arenaW = arenaEl.clientWidth;
     const playerPxX = (playerX / 100) * arenaW;
-    const catchY = arenaH - 86;
+    const catchY = arenaH - 96;
+
+    let foodApproachingMouth = false;
 
     for (let i = drops.length - 1; i >= 0; i--) {
       const d = drops[i];
+      d.age += dt;
       d.y += d.speed * dt;
+      d.x = Math.max(6, Math.min(94, d.baseX + Math.sin(d.age * 3.2) * (d.sway * 0.12)));
       d.el.style.top = `${d.y}px`;
+      d.el.style.left = `${d.x}%`;
 
       const dropPxX = (d.x / 100) * arenaW;
-      const hitX = Math.abs(dropPxX - playerPxX) < 58;
-      const hitY = d.y >= catchY - 22 && d.y <= catchY + 42;
+      const distX = Math.abs(dropPxX - playerPxX);
+
+      // Open Hangyodon's mouth eagerly when tasty food is right above him!
+      if (d.food.id !== 'iceCube' && distX < 92 && d.y > catchY - 145 && d.y < catchY + 10) {
+        foodApproachingMouth = true;
+      }
+
+      const hitX = distX < 68;
+      const hitY = d.y >= catchY - 26 && d.y <= catchY + 46;
 
       if (hitX && hitY) {
         const isIce = d.food.id === 'iceCube';
-        const delta = isIce ? d.food.points : Math.max(8, Math.round(d.food.points * 0.75));
-        happiness = Math.max(0, Math.min(100, happiness + delta));
         if (!isIce) {
+          streak += 1;
           caught += 1;
-          sfx.playChomp(Math.floor(happiness / 25));
-          spawnPop(d.x, d.y, `+${delta}% 🌶️`, '#e63946');
-          renderPlayer(true);
-          setTimeout(() => {
-            if (running) renderPlayer(false);
-          }, 220);
+          const bonus = streak >= 5 ? 4 : streak >= 3 ? 2 : 0;
+          const delta = Math.max(7, Math.round(d.food.points * 0.65) + bonus);
+          happiness = Math.min(100, happiness + delta);
+
+          if (d.food.id === 'buldak') {
+            sfx.playSlurp();
+          } else {
+            sfx.playChomp(Math.floor(happiness / 22));
+          }
+
+          const tag = d.food.id === 'hallabong' ? `+${delta}% 🍊` : `+${delta}% 🌶️`;
+          spawnPop(d.x, d.y, tag, d.food.id === 'hallabong' ? '#ff8800' : '#e63946');
+          showBubble(streak >= 4 ? `🔥 ${streak}x STREAK!! ${d.food.reaction}` : d.food.reaction);
+
+          isChomping = true;
+          renderPlayer(false, true);
+          clearTimeout(chompTimer);
+          chompTimer = setTimeout(() => {
+            isChomping = false;
+            if (running) renderPlayer(false, false);
+          }, 240);
         } else {
+          streak = 0;
+          happiness = Math.max(0, happiness + d.food.points);
           sfx.playOops();
-          spawnPop(d.x, d.y, `${delta}% ❄️`, '#0077b6');
+          spawnPop(d.x, d.y, `${d.food.points}% ❄️`, '#0077b6');
+          showBubble('Brrr! Too mild!! ❄️');
         }
 
         d.el.remove();
@@ -192,7 +252,9 @@ export function mountRushMockup(root) {
         if (happiness >= 100 && !giftShown) {
           giftShown = true;
           running = false;
-          setTimeout(() => showGiftModal({ onReplay: resetAndStart }), 500);
+          renderPlayer(false, false);
+          showBubble('BEST FEAST EVER!! 💙🌶️');
+          setTimeout(() => showGiftModal({ onReplay: resetAndStart }), 550);
           return;
         }
         continue;
@@ -204,6 +266,10 @@ export function mountRushMockup(root) {
       }
     }
 
+    if (!isChomping && foodApproachingMouth !== lastMouthOpen) {
+      renderPlayer(foodApproachingMouth, false);
+    }
+
     rafId = requestAnimationFrame(loop);
   }
 
@@ -211,22 +277,30 @@ export function mountRushMockup(root) {
     running = true;
     overlayEl.classList.add('hidden');
     lastFrame = performance.now();
-    spawnTimer = 0.25;
-    renderPlayer(false);
+    spawnTimer = 0.2;
+    renderPlayer(false, false);
+    showBubble('Drop the Buldak!! 🍜');
     rafId = requestAnimationFrame(loop);
   }
 
   function reset() {
     running = false;
     cancelAnimationFrame(rafId);
+    clearTimeout(bubbleTimer);
+    clearTimeout(chompTimer);
     clearDrops();
     happiness = 0;
     caught = 0;
+    streak = 0;
     giftShown = false;
+    isChomping = false;
     playerX = 50;
+    prevPlayerX = 50;
     playerEl.style.left = '50%';
+    playerEl.style.transform = 'translateX(-50%)';
+    bubbleEl.classList.remove('show');
     overlayEl.classList.remove('hidden');
-    renderPlayer(false);
+    renderPlayer(false, false);
     updateHUD();
   }
 
@@ -235,13 +309,11 @@ export function mountRushMockup(root) {
     start();
   }
 
-  // Pointer (mouse & touch) controls
   const onPointerMove = (e) => {
     if (!running) return;
     const rect = arenaEl.getBoundingClientRect();
     const rel = ((e.clientX - rect.left) / rect.width) * 100;
     playerX = Math.max(8, Math.min(92, rel));
-    playerEl.style.left = `${playerX}%`;
   };
 
   const onKeyDown = (e) => {
@@ -260,12 +332,14 @@ export function mountRushMockup(root) {
   startBtn.addEventListener('click', start);
   resetBtn.addEventListener('click', reset);
 
-  renderPlayer(false);
+  renderPlayer(false, false);
   updateHUD();
 
   return () => {
     running = false;
     cancelAnimationFrame(rafId);
+    clearTimeout(bubbleTimer);
+    clearTimeout(chompTimer);
     clearDrops();
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);

@@ -278,6 +278,19 @@ export const FOODS = {
       <path d="M20 20 L23 14 L26 20 L32 23 L26 26 L23 32 L20 26 L14 23 Z" fill="#ffca3a" stroke="#25303b" stroke-width="2"/>
     </svg>`
   },
+  hallabong: {
+    id: 'hallabong',
+    name: 'Jeju Hallabong',
+    points: 15,
+    spice: '🍊✨ JEJU',
+    reaction: 'SWEET JEJU REFRESH!!',
+    svg: `<svg viewBox="0 0 64 64" width="52" height="52">
+      <circle cx="32" cy="37" r="19" fill="#ff8c00" stroke="#25303b" stroke-width="3"/>
+      <ellipse cx="32" cy="18" rx="8" ry="6" fill="#ff9f1c" stroke="#25303b" stroke-width="3"/>
+      <path d="M32 14 C36 6, 46 8, 45 15 C41 16, 35 16, 32 14 Z" fill="#40916c" stroke="#25303b" stroke-width="2.5"/>
+      <circle cx="25" cy="32" r="3.5" fill="#ffd166" opacity="0.7"/>
+    </svg>`
+  },
   iceCube: {
     id: 'iceCube',
     name: 'Plain Ice Cube',

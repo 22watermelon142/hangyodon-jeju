@@ -17,7 +17,7 @@ const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
 const soundToggle = document.getElementById('sound-toggle');
 const giftPreviewBtn = document.getElementById('gift-preview-btn');
 
-let activeKey = 'feeder';
+let activeKey = 'rush';
 let cleanupCurrent = null;
 
 function selectMockup(key) {
@@ -58,5 +58,5 @@ giftPreviewBtn.addEventListener('click', () => {
   });
 });
 
-// Boot with Mockup 1
-selectMockup('feeder');
+// Boot with Buldak Rush (Catcher)
+selectMockup('rush');
