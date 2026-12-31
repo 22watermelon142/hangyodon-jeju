@@ -37,7 +37,6 @@ export function mountRushMockup(root) {
           <div class="meter-card">
             <div class="meter-top">
               <span>🍜 Hangyodon's Happiness: <strong id="r-pct">0%</strong> <small style="opacity:0.65;">/ ${MAX_HAPPINESS}%</small></span>
-              <span class="mood-pill" id="r-mood">🥺 Ready to Catch!</span>
             </div>
             <div class="meter-track">
               <div class="meter-fill" id="r-fill"></div>
@@ -63,7 +62,7 @@ export function mountRushMockup(root) {
               <h2 class="kr-title">🏝️ 한교동 in 제주도 🌶️</h2>
               <p class="start-msg">
                 Help Hangyodon reach <strong>817% spicy happiness!</strong><br />
-                Slide or use ◀ ▶ to catch spicy food — dodge the ice cubes!
+                Slide or use ◀ ▶ to catch Buldak &amp; Hot Pot — dodge the ice cubes!
               </p>
               <button class="primary-btn" id="r-start" type="button">Start Catching! 🌶️</button>
             </div>
@@ -82,7 +81,6 @@ export function mountRushMockup(root) {
   const startBtn = root.querySelector('#r-start');
   const resetBtn = root.querySelector('#r-reset');
   const pctEl = root.querySelector('#r-pct');
-  const moodEl = root.querySelector('#r-mood');
   const fillEl = root.querySelector('#r-fill');
   const caughtEl = root.querySelector('#r-caught');
   const streakEl = root.querySelector('#r-streak');
@@ -112,7 +110,6 @@ export function mountRushMockup(root) {
     const fillPct = Math.min(100, (happiness / MAX_HAPPINESS) * 100);
     const isFever = happiness >= MAX_HAPPINESS * 0.75;
     pctEl.textContent = `${happiness}%`;
-    moodEl.textContent = `${mood.emoji} ${mood.label}`;
     fillEl.style.width = `${fillPct.toFixed(1)}%`;
     caughtEl.textContent = String(caught);
     streakEl.textContent = String(streak);
