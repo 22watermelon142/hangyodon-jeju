@@ -223,8 +223,8 @@ export function mountRushMockup(root) {
         if (!isIce) {
           streak += 1;
           caught += 1;
-          const bonus = streak >= 5 ? 30 : streak >= 3 ? 15 : 0;
-          const delta = Math.max(55, Math.round(d.food.points * 5.2) + bonus);
+          const bonus = streak >= 5 ? 18 : streak >= 3 ? 9 : 0;
+          const delta = Math.max(38, Math.round(d.food.points * 3.6) + bonus);
           happiness = Math.min(MAX_HAPPINESS, happiness + delta);
 
           if (d.food.id === 'buldak') {
