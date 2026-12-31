@@ -57,10 +57,9 @@ export function mountRushMockup(root) {
           </div>
 
           <div class="rush-overlay" id="r-overlay">
-            <h2 class="kr-title">🏝️ 제주도의 한교동 🌶️</h2>
+            <h2 class="kr-title">🏝️ 한교동 in 제주도 🌶️</h2>
             <p>
-              Move Hangyodon left &amp; right (mouse, touch, or ◀ ▶ keys) to catch falling
-              <strong>Buldak noodles, Mala Hot Pot, &amp; Jeju Hallabong</strong> — dodge the plain ice cubes!
+              Slide or use ◀ ▶ to catch spicy food — dodge the ice cubes!
             </p>
             <button class="primary-btn" id="r-start" type="button">Start Catching! 🌶️</button>
           </div>
