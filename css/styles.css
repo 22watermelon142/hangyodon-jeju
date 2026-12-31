@@ -1047,16 +1047,28 @@ body.fever-bg .jeju-page-bg {
 }
 
 .gift-card h2 {
-  font-size: 1.55rem;
+  font-size: 1.7rem;
+  line-height: 1.2;
   margin-bottom: 8px;
   color: var(--ink);
 }
 
+.gift-card h2.gift-big-yellow {
+  color: #ffc300;
+  text-shadow:
+    0 2px 0 #25303b,
+    -1px -1px 0 #25303b,
+    1px -1px 0 #25303b,
+    -1px 1px 0 #25303b,
+    1px 1px 0 #25303b;
+}
+
 .gift-message {
-  font-size: 0.94rem;
-  line-height: 1.55;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.45;
   color: var(--ink-soft);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .gift-voucher {

@@ -5,8 +5,8 @@ import { sfx } from './sound.js';
  * Easy-to-edit holiday / gift message configuration.
  */
 export const GIFT_CONFIG = {
-  title: 'Happy Holidays! 🌶️💙',
-  message: 'You reached 817% spicy happiness!'
+  title: 'You reached 817% spicy happiness!',
+  message: 'Happy Holidays! 🌶️💙'
 };
 
 let confettiAnimId = null;
