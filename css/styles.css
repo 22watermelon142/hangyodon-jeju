@@ -37,7 +37,12 @@ body {
 }
 
 h1, h2, h3, .font-display {
-  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-family: 'Fredoka', 'Jua', 'Nunito', sans-serif;
+}
+
+.kr-title {
+  font-family: 'Jua', 'Fredoka', 'Nunito', sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .app-shell {
@@ -804,7 +809,7 @@ body.fever-bg .jeju-page-bg {
 .rush-arena {
   position: relative;
   width: 100%;
-  height: clamp(440px, 66vh, 620px);
+  height: clamp(560px, 78vh, 820px);
   border-radius: 28px;
   border: 3px solid rgba(37, 48, 59, 0.85);
   background: rgba(255, 255, 255, 0.14);
@@ -887,7 +892,9 @@ body.fever-bg .jeju-page-bg {
 }
 
 .rush-overlay h2 {
-  font-size: 1.8rem;
+  font-family: 'Jua', 'Fredoka', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.02em;
 }
 
 .rush-overlay p {

@@ -57,7 +57,7 @@ export function mountRushMockup(root) {
           </div>
 
           <div class="rush-overlay" id="r-overlay">
-            <h2>🍜 Buldak Rush on Jeju Island!</h2>
+            <h2 class="kr-title">🏝️ 제주도의 한교동 🌶️</h2>
             <p>
               Move Hangyodon left &amp; right (mouse, touch, or ◀ ▶ keys) to catch falling
               <strong>Buldak noodles, Mala Hot Pot, &amp; Jeju Hallabong</strong> — dodge the plain ice cubes!
@@ -147,7 +147,7 @@ export function mountRushMockup(root) {
     el.innerHTML = food.svg;
 
     const x = 10 + Math.random() * 80;
-    const speed = 145 + Math.random() * 95 + (happiness >= 75 ? 45 : 0);
+    const speed = 115 + Math.random() * 68 + (happiness >= 75 ? 36 : 0);
     const sway = (Math.random() - 0.5) * 18;
     el.style.left = `${x}%`;
     el.style.top = `-28px`;
